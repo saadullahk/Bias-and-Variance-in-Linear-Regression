@@ -1,7 +1,17 @@
 ---
 title: "Bias and Variance in Linear Regression"
 format: html
-editor: visual
+format:
+  html:
+    code-tools: true
+    toc: true
+    toc-depth: 3
+    code-fold: true
+    math: true
+execute:
+  echo: true
+  output: true
+  eval: false
 ---
 
 ### Section 1: Theoretical Background
@@ -902,3 +912,4 @@ ggplot(data_coef, aes(x = factor(Sample_Size), y = Coefficient, fill = Method)) 
        x = 'Sample Size', y = 'Estimated Coefficient', fill = 'Method') +
   theme_minimal()
 ```
+
