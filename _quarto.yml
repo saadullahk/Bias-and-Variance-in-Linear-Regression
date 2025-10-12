@@ -5,10 +5,10 @@ project:
     - .nojekyll
 
 website:
-  title: "Machine Learning fairness"
+  title: "Bias and Variance"
   navbar:
     left:
-      - href: ML.qmd
+      - href: Bias and Variance.qmd
         text: Home
 
 
