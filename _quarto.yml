@@ -1,0 +1,18 @@
+project:
+  type: website
+  output-dir: docs
+   resources:
+    - .nojekyll
+
+website:
+  title: "Machine Learning fairness"
+  navbar:
+    left:
+      - href: ML.qmd
+        text: Home
+
+
+format:
+  html:
+    theme: cosmo
+    toc: true

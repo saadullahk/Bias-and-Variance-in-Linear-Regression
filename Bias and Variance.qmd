@@ -1,0 +1,904 @@
+---
+title: "Bias and Variance in Linear Regression"
+format: html
+editor: visual
+---
+
+### Section 1: Theoretical Background
+
+Start by showing the formula for all the necessary things to Proof MSE:
+
+$$
+MSE=E((f(x)- \hat{f}(x))^2)
+$$
+
+$$
+Bias^2=(f(x)- E[\hat{f}(x)])^2
+$$
+
+We have a big bias if we throw all balls to the bottom left, but if we throw balls in the middle of the zone, we have a little bias.
+
+$$
+Variance=E[(E[\hat{F}(x)]-(\hat{F}(x))^2]
+$$
+
+Irreducible noise or error is unmeasurable. Baseball players' one-month and one-season stats are good illustrations. Since every game weighs more in dataset due to fewer games, one month will have the highest noise. One season has more data points, but each game is not weighed more. Less data causes greater noise and influence than abundance of data.
+
+$$
+MSE=Bias^2+Varince(+Irreduciable\space{noise})
+$$
+
+Proof:
+
+$$
+MSE=E((f(x)- \hat{f})^2)
+$$
+
+To minimize we know that the best predictor of![](data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAMAAAATCAMAAABiIEcWAAAAAXNSR0IArs4c6QAAAANQTFRFAAAAp3o92gAAAAF0Uk5TAEDm2GYAAAAJcEhZcwAADsQAAA7EAZUrDhsAAAAZdEVYdFNvZnR3YXJlAE1pY3Jvc29mdCBPZmZpY2V/7TVxAAAADElEQVQYV2NgoB4AAABMAAHktc9QAAAAAElFTkSuQmCC) $$f(x)$$ is $$E[\hat{f}(X)]$$
+
+$$
+MSE=E((f(x)-E[\hat{f}(x)]+E[\hat{f}(x)]-\hat{f}(x))^2)
+$$
+
+$$
+MSE = E\left((f(x) - \hat{f}(x))^2\right)
+$$
+
+To minimize the mean squared error (MSE), we know that the best predictor of ( f(x) ) is ( E\[\hat{f}(x)\] ).
+
+$$
+MSE = E\left((f(x) - E[\hat{f}(x)] + E[\hat{f}(x)] - \hat{f}(x))^2\right)
+$$
+
+Using the rule $$(a + b)^2 = a^2 + 2ab + b^2$$ :
+
+$$
+MSE = E\left((f(x) - E[\hat{f}(x)])^2 + 2(f(x) - E[\hat{f}(x)])(E[\hat{f}(x)] - \hat{f}(x)) + (E[\hat{f}(x)] - \hat{f}(x))^2\right)
+$$
+
+As we can see variance in the beginning of the formula, and we see ( \text{Bias}\^2 ) at the end of the equation:
+
+$$
+\text{Bias}^2 = E\left((f(x) - E[\hat{f}(x)])^2\right) = E[f(x)^2] - 2E[f(x)E[\hat{f}(x)]] + E[E[\hat{f}(x)]^2]
+$$
+
+$$
+= f(x)^2 - 2f(x)E[\hat{f}(x)] + E[\hat{f}(x)]^2 = (f(x) - E[\hat{f}(x)])^2
+$$
+
+So,
+
+$$
+MSE = \underbrace{(f(x) - E[\hat{f}(x)])^2}_{\text{Bias}^2} + 2E[(f(x) - E[\hat{f}(x)])(E[\hat{f}(x)] - f(x))] + \underbrace{E[(E[\hat{f}(x)] - f(x))^2]}_{\text{Varince}}
+$$
+
+$$
+MSE = (f(x) - E[\hat{f}(x)])^2 + 2E[(f(x) - E[f(x)])(E[f(x)] - f(x))] + E[(E[f(x)] - f(x))^2]
+$$
+
+$$
+MSE = Bias^2 + 2E[f(x) \cdot E[f(x)] - E[f(x)] \cdot E[f(x)] - f(x) \cdot f(x) + f(x) \cdot E[f(x)]] + Variance
+$$
+
+$f(x)$ and $E[\hat{f}(x)]$ are constants because $E[\hat{f}(x)]$ has been estimated and $f(x)$ is given.
+
+$$
+MSE = Bias^2 + 2f(x) \cdot E[f(x)] - E[f(x)] \cdot E[f(x)] - f(x) \cdot E[f(x)] + E[f(x)] \cdot E[f(x)] + Variance
+$$
+
+$$
+MSE = Bias^2 + 2(0) + Variance
+$$
+
+$$
+MSE = Bias^2 + Variance + \sigma^2
+$$
+
+When predicting on a DGP, less Mean Square Error suggests we fit the best model on a dataset. OLS models using linear DGPs have the lowest bias and variance, resulting in a modest MSE. If an improper model is implanted on DGP, bias and variance will be increased since the model is beyond the dataset. Because data always has noise, the formula will always include irreducible noise. For noise reduction, more data points are ideal.
+
+BLUE Property of OLS
+
+Ordinary least square is BLUE OLS."B" means best since it has minimal variance and constant variance, indicating homoscedastic data. The DGP rises straight up (thus the “L”). Assuming the DGP is linear and the mean is zero, "U" is unbiased. Last one, "E" means Estimator, means the model or prediction was applied to the data. The assumptions of Ordinary Least Squares (OLS) regression are essential for accurate and unbiased estimates. These assumptions include linearity, where the dependent and independent variables are linear, independence of errors, homoscedasticity, normality of errors, and no multiples. The estimates may be biased, inconsistent, or inefficient if these assumptions are violated.
+
+#### BEST Proof:
+
+We know the formula for $\hat{\beta}_{OLS}$ :
+
+$E[y]$ is $X \beta^* + \epsilon$ because $\epsilon = y - X \beta^*$
+
+\$$\hat{\beta} = (X^\top X)^{-1} X^\top y$\$
+
+$E[\hat{\beta}] = E[(X^\top X)^{-1} X^\top y]$
+
+$= (X^\top X)^{-1} X^\top E[y]$
+
+$= (X^\top X)^{-1} X^\top E[X \beta^* + \epsilon]$
+
+$= (X^\top X)^{-1} X^\top X \beta^* + (X^\top X)^{-1} X^\top E[\epsilon]$
+
+$E[\epsilon] = 0$, we get $= \beta^*$
+
+Unbiased Proof:
+
+The variance of $\hat{\beta}_{OLS}$ :
+
+$Var(\hat{\beta}) = E[(X^\top X)^{-1} X^\top Y]$
+
+Using $y = X \beta^* + \epsilon$ in which $\beta^*$ is constant:
+
+$Var(\hat{\beta}) = E[(X^\top X)^{-1} X^\top (X \beta^* + \epsilon)]$
+
+$Var(\hat{\beta}) = E[(X^\top X)^{-1} X^\top Var[\epsilon] X (X^\top X)^{-1}]$
+
+Assuming $\epsilon \sim N(0, \sigma^2 I)$, we substitute $Var[\epsilon] = \sigma^2 I$:
+
+$Var(\hat{\beta}) = (X^\top X)^{-1} X^\top \sigma^2 I X (X^\top X)^{-1}$
+
+This gives us the OLS Variance:
+
+$Var(\hat{\beta}) = \sigma^2 (X^\top X)^{-1}$
+
+For an unbiased linear estimator:
+
+$\hat{\beta}_{BLUE} = C$
+
+$C$ is a matrix which satisfies $E[\hat{\beta}_{BLUE}] = \beta$
+
+$\hat{\beta}_{BLUE} = C(X\beta + \epsilon)$
+
+$\hat{\beta}_{BLUE} = CX\beta + C\epsilon$
+
+If $\hat{\beta}_{BLUE}$ is unbiased, then
+
+$CX = I$
+
+$CX = I$
+
+$D = C - (X^\top X)^{-1} X^\top$
+
+so $Dy = \hat{\beta}_{BLUE} - \hat{\beta}$
+
+$C = (X^\top X)^{-1} X^\top + D$
+
+$Var(\hat{\beta}_{BLUE}) = E[(X^\top X)^{-1} X^\top Y + D Y]$
+
+$Var(\hat{\beta}_{BLUE}) = Var[(X^\top X)^{-1} X^\top (X\beta^* + \epsilon) + D (X\beta^* + \epsilon)]$
+
+#### From earlier OLS derivation:
+
+$Var(\hat{\beta}_{BLUE}) = \sigma^2 (X^\top X)^{-1} + D (X\beta^* + \epsilon)$
+
+$Var(\hat{\beta}_{BLUE}) = \sigma^2 (X^\top X)^{-1} + Var(D X \beta^* + D \epsilon)$
+
+$X \beta^*$ is equal to zero because of variance:
+
+$Var(\hat{\beta}_{BLUE}) = \sigma^2 (X^\top X)^{-1} + D Var[\epsilon] D^\top$
+
+$Var(\hat{\beta}_{BLUE}) = \sigma^2 (X^\top X)^{-1} + D \sigma^2 I D^\top$
+
+Which further simplifies to:
+
+$Var(\hat{\beta}_{BLUE}) = \sigma^2 (X^\top X)^{-1} + \sigma^2 D D^\top$
+
+$Var(\hat{\beta}_{BLUE}) \ge Var(\hat{\beta}_{OLS})$
+
+By the Gauss-Markov theorem:
+
+### OLS is the Best Linear Unbiased Estimator
+
+## Section 2: Computation
+
+#### OLS Proof:
+
+$$
+\hat{\beta} = \underset{\beta \in \mathbb{R}^p}{\operatorname{argmin}} \ \frac{1}{2} \| y - X\beta \|_2^2
+$$
+
+$$
+S(\beta) = \frac{1}{2}(y - X\beta)^{T}(y - X\beta)
+$$
+
+$$
+\frac{d}{d\beta} S(\beta) = \frac{1}{2} \cdot 2X^{T}(X\beta - y)
+$$
+
+$$
+= X^{T}(X\beta - y)
+$$
+
+$$
+X^{T}X\beta = X^{T}y
+$$
+
+$$
+\hat{\beta} = (X^{T}X)^{-1}X^{T}y
+$$
+
+```{r}
+set.seed(9890)
+N<-100
+x<-runif(N,1,5)
+y<-(2*x)+1+rnorm(N,mean=0,sd=1)
+X<-cbind(1,x)
+B_hat_ols<-solve(t(X)%*%X)%*%t(X)%*%y
+print(B_hat_ols)
+```
+
+#### Ridge Proof:
+
+$$
+\underset{\beta}{\operatorname{argmin}} \ \frac{1}{2}\|y - X\beta\|_2^2 + \frac{\lambda}{2}\|\beta\|_2^2
+$$
+
+$$
+S(\beta) = \frac{1}{2}(y - X\beta)^T(y - X\beta) + \frac{\lambda}{2}\beta^T\beta
+$$
+
+$$
+S(\beta) = \frac{1}{2}(y^Ty - 2\beta^TX^Ty + \beta^TX^TX\beta) + \frac{\lambda}{2}\beta^T\beta
+$$
+
+$$
+\frac{d}{d\beta}S(\beta) = \frac{1}{2}(-2X^Ty + 2X^TX\beta) + \frac{\lambda}{2}(2\beta)
+$$
+
+$$
+0 = X^TX\beta - X^Ty + \lambda\beta
+$$
+
+```{r}
+rm(list = ls())
+library(MASS)
+set.seed(9890)
+n<-100
+p<-2
+x<-matrix(rnorm(n*p),n,p)
+y<- x %*% runif(p) + rnorm(n)
+lamda<-1
+I<-diag(p)
+b_ridge<-solve(t(x)%*%x+lamda*I)%*%t(x)%*%y
+print(b_ridge)
+```
+
+#### Gradient descent method for OLS:
+
+$$
+S(\beta) = \frac{1}{2n} \sum_{i=1}^{n} (y_i - x_i^T\beta)^2
+$$
+
+$$
+S(\beta) = \frac{1}{2n}(y - X\beta)^T(y - X\beta)
+$$
+
+$$
+\frac{d}{d\beta}S(\beta) = -\frac{1}{n}X^T(y - X\beta)
+$$
+
+$$
+\beta^{t+1} = \beta^t - \alpha \left(-\frac{1}{n}X^T(y - X\beta)\right)
+$$
+
+$$
+\beta^{t+1} = \beta^t + \frac{\alpha}{n}X^T(y - X\beta)
+$$
+
+```{r}
+set.seed(9890)
+N <- 100
+x <- runif(N, 1, 5)
+y <- (2 * x) + 1 + rnorm(N, mean = 0, sd = 1)
+
+b0 <- 0
+b1 <- 0
+alpha <- 0.0001
+iterations <- 1000
+
+
+gradient_descent_ols <- function(x, y, b1, b0, alpha, iterations) {
+  n <- length(y)
+  
+  for (i in 1:iterations) {
+    y_pred <- b1 * x + b0
+    
+    b1<- b1 + alpha * ((1/n) * sum(x * (y - y_pred)))
+    b0<- b0 + alpha * ((1/n) * sum(y - y_pred))
+    
+
+  }
+  
+  return(list(b1 = b1, b0 = b0))
+}
+
+# Run the gradient descent algorithm
+result <- gradient_descent_ols(x, y, b1, b0, alpha, iterations)
+
+# Extract final slope, intercept.
+print(result)
+```
+
+#### ‘Weight decay’ modification for OLS gradient descent:
+
+$$
+S(\beta) = \frac{1}{2n} \sum_{i=1}^{n} (y_i - x_i^T\beta)^2 + \frac{\lambda}{2}\|\beta\|_2^2
+$$
+
+$$
+\nabla S(\beta) = -\frac{1}{n}X^T(y - X\beta)
+$$
+
+$$
+\nabla S(\beta)_{\text{reg}} = \lambda\beta
+$$
+
+$$
+\nabla S(\beta) = -\frac{1}{n}X^T(y - X\beta) + \lambda\beta
+$$
+
+$$
+\beta^{t+1} = \beta^t - \alpha\left( \frac{1}{n}X^T(y - X\beta) - \lambda\beta \right)
+$$
+
+```{r}
+set.seed(9890)
+N <- 100
+x <- runif(N, 1, 5)
+y <- (2 * x) + 1 + rnorm(N, mean = 0, sd = 1)
+
+b0 <- 0
+b1 <- 0
+lmada<-0.08
+alpha <- 0.0001
+iterations <- 1000
+
+gradient_descent_ols <- function(x, y, b1, b0,lmada, alpha, iterations) {
+  n <- length(y)
+  
+  for (i in 1:iterations) {
+    y_pred <- b1 * x + b0
+    
+    b1 <- b1 + alpha * ((1/n) * sum(x * (y - y_pred))-lmada*b1)
+    b0 <- b0 + alpha * ((1/n) * sum(y - y_pred))
+    
+  }
+  
+  return(list(b1 = b1, b0 = b0))
+}
+
+# Run the gradient descent algorithm
+result <- gradient_descent_ols(x, y, b1, b0,lmada, alpha, iterations)
+
+# Extract final slope, intercept.
+print(result)
+```
+
+```{r}
+library(ggplot2)
+
+# Set seed for reproducibility
+set.seed(9890)
+
+# Generate synthetic data
+n_samples <- 1000
+n_features <- 8
+X <- matrix(rnorm(n_samples * n_features), nrow = n_samples, ncol = n_features)
+true_beta <- matrix(rnorm(n_features), ncol = 1)
+y <- X %*% true_beta + 0.1 * matrix(rnorm(n_samples), ncol = 1)
+
+# Ridge Regression (Closed-Form Solution)
+lambda <- 0.1  # Regularization parameter
+I <- diag(n_features)  # Identity matrix
+beta_ridge <- solve(t(X) %*% X + lambda * I, t(X) %*% y)  # Efficient matrix inversion
+
+# Gradient Descent for OLS with Weight Decay
+alpha <- 0.01  # Learning rate
+max_iter <- 1000  # Maximum iterations
+tolerance <- 1e-8  # Convergence criterion
+
+beta <- matrix(0, nrow = n_features, ncol = 1)  # Initialize coefficients
+errors <- numeric(max_iter)  # Store errors
+
+for (i in 1:max_iter) {
+  beta_new <- beta + alpha * ((t(X) %*% (y - X %*% beta)) / n_samples - lambda * beta)
+
+  # Compute error (L2 norm) to check convergence
+  error <- norm(beta_new - beta_ridge, type = "2")
+  errors[i] <- error
+
+  if (error < tolerance) {
+    message("Gradient Descent Converged in ", i, " iterations")
+    errors <- errors[1:i]  # Trim error vector
+    break
+  }
+  
+  beta <- beta_new
+}
+
+# Store final gradient descent results
+beta_weight_decay <- beta  
+
+# Combine results for comparison
+df_results <- data.frame(
+  Feature_Index = 1:n_features,
+  Ridge_Closed_Form = as.vector(beta_ridge),
+  Gradient_Descent_Weight_Decay = as.vector(beta_weight_decay)
+)
+
+# Print comparison
+print("\nComparison of Ridge Regression and OLS with Weight Decay:\n")
+print(df_results)
+
+# Efficiently plot coefficient convergence
+ggplot(df_results, aes(x = Feature_Index)) +
+  geom_point(aes(y = Ridge_Closed_Form, color = "Ridge Regression (Closed-Form)"), size = 4,shape=18) +
+  geom_point(aes(y = Gradient_Descent_Weight_Decay, color = "Gradient Descent (Weight Decay)"), size = 4, shape = 19) +
+  labs(title = "Comparison of Ridge Regression and OLS with WD",
+       x = "Feature Index", y = "Beta value") +
+  scale_color_manual(values = c("green", "black")) +
+  theme_minimal()
+```
+
+The graph on the left illustrates that Ordinary Least Squares (OLS) with weighted decay is equivalent to Ridge regression, as the weighted decay serves as a penalty that is incorporated into OLS, while Ridge regression inherently includes a penalty.
+
+## Section 3: Bias and Variance Under linear DGP
+
+### Part 1: Monte Carlo Simulations
+
+```{r}
+library(ggplot2)
+library(knitr)
+
+set.seed(9890)
+sim <- 1000
+n <- c(100, 250, 500, 750, 1000)
+test_n <- c(100, 250, 500, 750, 1000)
+
+# Set the number of predictors
+p <- 3  
+
+# True parameters: an intercept and a vector of slopes (b1)
+b0 <- 5
+b1 <- sample(1:10, p, replace = FALSE)  # True slopes: distinct numbers between 1 and 10
+sigma <- 2
+
+# Storage for results
+b0_est <- matrix(NA, nrow = sim, ncol = length(n))
+# b1_est: 3D array [simulations, predictors, different sample sizes]
+b1_est <- array(NA, dim = c(sim, p, length(n)))
+in_sample_MSE <- matrix(NA, nrow = sim, ncol = length(n))
+out_sample_MSE <- matrix(NA, nrow = sim, ncol = length(n))
+
+for (size_index in 1:length(n)) {
+  sample_size <- n[size_index]
+  test_size <- test_n[size_index]
+  
+  for (i in 1:sim) {
+    # Generate predictors: each column is one predictor
+    X <- matrix(rnorm(sample_size * p, mean = 0, sd = 1), nrow = sample_size, ncol = p)
+    epsilon <- rnorm(sample_size, mean = 0, sd = sigma)
+    # Generate outcome: Y = b0 + X * b1 + error
+    Y <- b0 + X %*% b1 + epsilon  
+    
+    # Create data frame for lm; name predictors as X1, X2, ..., Xp
+    df <- as.data.frame(X)
+    colnames(df) <- paste0("X", 1:p)
+    df$Y <- Y
+    
+    model <- lm(Y ~ ., data = df)
+    b0_est[i, size_index] <- coef(model)[1]
+    b1_est[i, , size_index] <- coef(model)[-1]  # estimated slopes for each predictor
+
+    # In-sample predictions and MSE
+    Y_pred <- predict(model, newdata = df)
+    in_sample_MSE[i, size_index] <- mean((Y - Y_pred)^2)
+    
+    # Generate out-of-sample data and predictions
+    X_test <- matrix(rnorm(test_size * p, mean = 0, sd = 1), nrow = test_size, ncol = p)
+    epsilon_test <- rnorm(test_size, mean = 0, sd = sigma)
+    Y_test <- b0 + X_test %*% b1 + epsilon_test
+    Y_pred_test <- b0_est[i, size_index] + X_test %*% b1_est[i, , size_index]
+    out_sample_MSE[i, size_index] <- mean((Y_test - Y_pred_test)^2)
+  }
+}
+
+# Calculate averages and biases using the same notation
+mean_b0 <- colMeans(b0_est)
+# mean_b1: matrix of dimensions [predictor, sample size]
+mean_b1 <- apply(b1_est, c(2, 3), mean)
+
+# Bias (using the same structure as before: (estimate - true) divided by sample size)
+bias_b0_in_sample <- (mean_b0 - b0) / n
+bias_b0_out_sample <- (mean_b0 - b0) / test_n
+
+# For each predictor, calculate bias; here we loop over sample sizes:
+bias_b1_in_sample <- sapply(1:length(n), function(j) (mean_b1[, j] - b1) / n[j])
+bias_b1_out_sample <- sapply(1:length(n), function(j) (mean_b1[, j] - b1) / test_n[j])
+
+# Compute variance for each predictor across simulations (divided by sample size)
+variance_beta <- sapply(1:length(n), function(j) {
+  apply(b1_est[,,j], 2, var) / n[j]
+})
+in_sample_variance <- sapply(1:length(n), function(j) var(in_sample_MSE[, j]) / n[j])
+out_sample_variance <- sapply(1:length(n), function(j) var(out_sample_MSE[, j]) / test_n[j])
+
+mean_in_sample_MSE <- colMeans(in_sample_MSE) / n
+mean_out_sample_MSE <- colMeans(out_sample_MSE) / test_n
+
+cat("True Beta 0:", b0, "\n")
+cat("True Beta 1 (distinct numbers between 1 and 10):", paste(b1, collapse = ", "), "\n\n")
+
+# Table for Beta 0 (Intercept) metrics by sample size
+beta0_table <- data.frame(
+  SampleSize = n,
+  Mean_Beta0 = mean_b0,
+  Bias_Beta0_InSample = bias_b0_in_sample,
+  Bias_Beta0_OutSample = bias_b0_out_sample
+)
+kable(beta0_table, caption = "Beta 0 (Intercept) Metrics by Sample Size")
+
+# Table for Beta 1 metrics (for Predictor 1) by sample size
+beta1_table <- data.frame(
+  SampleSize = n,
+  Mean_Beta1 = mean_b1[1, ],
+  Bias_Beta1_InSample = bias_b1_in_sample[1, ],
+  Bias_Beta1_OutSample = bias_b1_out_sample[1, ],
+  Variance_Beta1 = variance_beta[1, ]
+)
+kable(beta1_table, caption = "Beta 1 (Predictor 1) Metrics by Sample Size")
+
+# Table for MSE metrics by sample size
+mse_table <- data.frame(
+  SampleSize = n,
+  Mean_In_Sample_MSE = mean_in_sample_MSE,
+  Mean_Out_of_Sample_MSE = mean_out_sample_MSE,
+  Variance_In_Sample_MSE = in_sample_variance,
+  Variance_Out_of_Sample_MSE = out_sample_variance
+)
+kable(mse_table, caption = "MSE Metrics by Sample Size")
+
+# For plotting, we use similar notation as your original code.
+# Plot In-Sample and Out-of-Sample MSE distributions.
+ggplot(data.frame(value = as.vector(in_sample_MSE)), aes(x = value)) +
+  geom_histogram(binwidth = 0.2, fill = "green", color = "black", alpha = 0.7, aes(y = ..density..)) +
+  labs(title = "In-Sample MSE Distribution", x = "In-Sample MSE", y = "Density") +
+  theme_minimal()
+
+ggplot(data.frame(value = as.vector(out_sample_MSE)), aes(x = value)) +
+  geom_histogram(binwidth = 0.2, fill = "orange", color = "black", alpha = 0.7, aes(y = ..density..)) +
+  labs(title = "Out-of-Sample MSE Distribution", x = "Out-of-Sample MSE", y = "Density") +
+  theme_minimal()
+
+# Plot the effect of sample size on selected metrics.
+# For illustration, we plot the mean estimates for Beta 1 of the first predictor and Beta 0.
+metrics_df <- data.frame(
+  sample_size = rep(n, 3),
+  value = c(mean_b1[1, ], mean_b0, mean_in_sample_MSE),
+  metric = rep(c("Mean Beta 1 (Predictor 1)", "Mean Beta 0", "Mean In-Sample MSE"), each = length(n))
+)
+
+ggplot(metrics_df, aes(x = sample_size, y = value, color = metric, group = metric)) +
+  geom_line(size = 1.2) +
+  geom_point(size = 3) +
+  labs(title = "Effect of Sample Size on Selected Metrics",
+       x = "Sample Size (n)", y = "Value",
+       color = "Metric") +
+  theme_minimal()
+
+# Plot variance of In-Sample and Out-of-Sample MSE by sample size.
+variance_df <- data.frame(
+  sample_size = rep(n, 2),
+  value = c(in_sample_variance, out_sample_variance),
+  metric = rep(c("In-Sample Variance", "Out-of-Sample Variance"), each = length(n))
+)
+
+ggplot(variance_df, aes(x = sample_size, y = value, color = metric)) +
+  geom_line() +
+  geom_point() +
+  labs(title = "Variance of In-Sample and Out-of-Sample MSE by Sample Size", x = "Sample Size", y = "Variance") +
+  theme_minimal()
+```
+
+###  Part 2: Compare against Ridge Regression 
+
+```{r}
+library(MASS)
+library(ggplot2)
+library(tidyr)
+
+set.seed(9890)
+
+# Parameters
+lambda_seq <- 10^(seq(-3, 3, length = 50))  # Range of lambda values
+sim <- 1000  # Number of simulations
+
+# True coefficients
+beta_true <- rnorm(p)
+
+# Function to compute Bias, MSE, and Variance for Ridge Regression
+calculate_bias_mse_variance <- function(n, lambda_seq, beta_true, sim) {
+  p <- length(beta_true)
+  bias_matrix <- matrix(0, nrow = length(lambda_seq), ncol = p)  # Store bias values
+  mse_matrix <- matrix(0, nrow = length(lambda_seq), ncol = p)  # Store MSE values
+  beta_matrix <- array(0, dim = c(sim, length(lambda_seq), p))  # Store coefficients for variance calculation
+  
+  for (s in 1:sim) {
+    # Generate synthetic dataset
+    X <- mvrnorm(n, mu = rep(0, p), Sigma = diag(p))  # X ~ N(0, I)
+    epsilon <- rnorm(n)  # Error term
+    y <- X %*% beta_true + epsilon  # Response variable
+    
+    # Fit Ridge Regression for each lambda
+    ridge_fit <- lm.ridge(y ~ X - 1, lambda = lambda_seq)  # Ridge regression without intercept
+    beta_hat <- ridge_fit$coef  # Extract estimated coefficients
+    
+    # Store coefficients for each simulation
+    beta_matrix[s, , ] <- beta_hat
+    
+    # Accumulate bias and MSE calculations
+    bias_matrix <- bias_matrix + t(beta_hat)
+    mse_matrix <- mse_matrix + (t(beta_hat) - matrix(beta_true, nrow = length(lambda_seq), ncol = p, byrow = TRUE))^2
+  }
+  
+  # Compute average bias and MSE across simulations
+  bias_matrix <- bias_matrix / sim - matrix(rep(beta_true, each = length(lambda_seq)), ncol = p, byrow = FALSE)
+  mse_matrix <- mse_matrix / sim  # MSE is already squared, so just take the mean
+  
+  # Compute variance of coefficients
+  beta_variance_matrix <- apply(beta_matrix, c(2, 3), var)  # Variance across simulations
+  
+  return(list(bias = bias_matrix, mse = mse_matrix, variance = beta_variance_matrix))  # Return variance
+}
+
+# Run the simulation for all sample sizes
+results <- lapply(n, function(n) calculate_bias_mse_variance(n, lambda_seq, beta_true, sim))
+
+# Extract bias, MSE, and variance values from results
+bias_values <- rowMeans(abs(results[[1]]$bias))  # Average absolute bias across all predictors
+mse_values <- rowMeans(results[[1]]$mse)  # Average MSE across all predictors
+variance_values <- apply(results[[1]]$variance, 1, mean)/sim  # Average variance across all coefficients
+
+optimal_lambda_index <- which.min(mse_values)  # Find the index of the minimum MSE
+optimal_lambda <- lambda_seq[optimal_lambda_index]
+optimal_mse <- mse_values[optimal_lambda_index]
+
+# Create data frames for plotting
+bias_df <- data.frame(lambda = lambda_seq, bias = bias_values)
+mse_df <- data.frame(lambda = lambda_seq, mse = mse_values)
+variance_df <- data.frame(lambda = lambda_seq, variance = variance_values)
+
+# Plot the Bias vs. Lambda
+bias_plot <- ggplot(bias_df, aes(x = log10(lambda), y = bias)) +
+  geom_line(color = "green") +
+  ggtitle("Bias vs. Lambda (Ridge Regression)") +
+  xlab("log10(Lambda)") +
+  ylab("Bias") +
+  theme_minimal()
+
+# Plot the MSE vs. Lambda
+mse_plot <- ggplot(mse_df, aes(x = log10(lambda), y = mse)) +
+  geom_line(color = "blue") +
+  ggtitle("Mean Squared Error vs. Lambda (Ridge Regression)") +
+  xlab("log10(Lambda)") +
+  ylab("MSE") +
+  theme_minimal()
+
+# Plot the Variance vs. Lambda
+variance_plot <- ggplot(variance_df, aes(x = log10(lambda), y = variance)) +
+  geom_line(color = "red") +
+  ggtitle("Variance of Coefficients vs. Lambda (Ridge Regression)") +
+  xlab("log10(Lambda)") +
+  ylab("Variance") +
+  theme_minimal()
+
+# Display plots
+print(bias_plot)
+print(mse_plot)
+print(variance_plot)
+
+# Print the optimal lambda
+cat("Optimal lambda is:", optimal_lambda, "\n")
+cat("Corresponding MSE is:", optimal_mse, "\n")
+```
+
+```{r}
+ols_index <- 1  
+
+comparison_mse <- data.frame(
+  Lambda = lambda_seq,
+  OLS_MSE = rep(mean_in_sample_MSE[ols_index], length(lambda_seq)),  # OLS MSE at sample size n[1]
+  Ridge_MSE = mse_values  # from your Ridge simulation
+)
+
+# For Bias comparison (using the first predictor)
+comparison_bias <- data.frame(
+  Lambda = lambda_seq,
+  OLS_Bias = rep(bias_b1_in_sample[1, ols_index], length(lambda_seq)),
+  Ridge_Bias = bias_values  # from your Ridge simulation
+)
+
+# For Variance comparison (using the first predictor)
+comparison_variance <- data.frame(
+  Lambda = lambda_seq,
+  OLS_Variance = rep(variance_beta[1, ols_index], length(lambda_seq)),
+  Ridge_Variance = variance_values  # from your Ridge simulation
+)
+
+# MSE comparison plot:
+ggplot(comparison_mse, aes(x = log10(Lambda))) +
+  geom_line(aes(y = OLS_MSE, color = "OLS"), size = 1) +
+  geom_line(aes(y = Ridge_MSE, color = "Ridge"), size = 1) +
+  labs(title = "MSE Comparison: OLS vs Ridge",
+       x = "log10(Lambda)", y = "MSE") +
+  theme_minimal() +
+  scale_color_manual(values = c("blue", "red"))
+
+# Bias comparison plot:
+ggplot(comparison_bias, aes(x = log10(Lambda))) +
+  geom_line(aes(y = OLS_Bias, color = "OLS"), size = 1) +
+  geom_line(aes(y = Ridge_Bias, color = "Ridge"), size = 1) +
+  labs(title = "Bias Comparison: OLS vs Ridge",
+       x = "log10(Lambda)", y = "Bias") +
+  theme_minimal() +
+  scale_color_manual(values = c("blue", "red"))
+
+# Variance comparison plot:
+ggplot(comparison_variance, aes(x = log10(Lambda))) +
+  geom_line(aes(y = OLS_Variance, color = "OLS"), size = 1) +
+  geom_line(aes(y = Ridge_Variance, color = "Ridge"), size = 1) +
+  labs(title = "Variance Comparison: OLS vs Ridge",
+       x = "log10(Lambda)", y = "Variance") +
+  theme_minimal() +
+  scale_color_manual(values = c("blue", "red"))
+
+# Print the comparison variance data frame
+print(comparison_variance[1:5,])
+print(comparison_mse[1:5,])
+print(comparison_bias[1:5,])
+```
+
+Bias Comparison: The bias of Ridge increases with a rise in lambda, as the penalty becomes excessively high, resulting in elevated bias but will lower variance.
+
+MSE Comparison: Ridge has a lower MSE initially, but MSE increases as lambda increases due too much penalty.
+
+Varince Comparison: Ridge will always have less variance than OLS since it pulls coefficient towards zero but never exactly zero.
+
+## Section 4: Bias and Variance Under Non-linear DGP
+
+```{r}
+library(glmnet)
+library(MASS)
+# PARAMETERS
+# Corrected and ready-to-run OLS and Ridge regression simulation
+
+# Parameters
+n <- c(100, 250, 500, 750, 1000)
+test_size <- c(100, 250, 500, 750, 1000)
+sim <- 1000
+p <- 2
+b0 <- 5
+sigma <- 1
+lambda_seq <- 10^(seq(-3, 3, length = 50))
+n_folds <- 5
+
+ridge_fit_manual <- function(X, y, lambda){
+  X_centered <- scale(X, center = TRUE, scale = FALSE)
+  y_centered <- y - mean(y)
+  beta <- solve(t(X_centered) %*% X_centered + lambda * diag(ncol(X))) %*% t(X_centered) %*% y_centered
+  intercept <- mean(y) - colMeans(X) %*% beta
+  return(list(intercept = as.numeric(intercept), beta = beta))
+}
+
+# Storage structures
+b0_est_ols <- matrix(NA, sim, length(n))
+b1_est_ols <- array(NA, dim=c(sim, p, length(n)))
+out_sample_MSE_ols <- matrix(NA, sim, length(n))
+
+b0_est_ridge <- matrix(NA, sim, length(n))
+b1_est_ridge <- array(NA, dim=c(sim, p, length(n)))
+out_sample_MSE_ridge <- matrix(NA, sim, length(n))
+
+for (size_index in 1:length(n)) {
+  sample_size <- n[size_index]
+  test_n <- test_size[size_index]
+
+  for (i in 1:sim){
+    X_train <- matrix(runif(sample_size*p,-1,1), sample_size, p)
+    epsilon_train <- rnorm(sample_size, 0, sigma)
+    Y_train <- b0 + exp(X_train[,1]) + X_train[,2]^3 + epsilon_train
+
+    # OLS Model
+    df_train <- data.frame(Y=Y_train, X1=X_train[,1], X2=X_train[,2])
+    model_ols <- lm(Y ~ ., data=df_train)
+
+    b0_est_ols[i, size_index] <- coef(model_ols)[1]
+    b1_est_ols[i, , size_index] <- coef(model_ols)[-1]
+
+    # Test data
+    X_test <- matrix(runif(test_n * p, -1, 1), test_n, p)
+    Y_test <- b0 + exp(X_test[,1]) + (X_test[,2]^3) + rnorm(test_n, 0, sigma)
+    Y_pred_test <- predict(model_ols, newdata=data.frame(X1=X_test[,1], X2=X_test[,2]))
+    out_sample_MSE_ols[i, size_index] <- mean((Y_test - Y_pred_test)^2)
+
+    # Ridge regression
+    # Cross-validation
+    cv_errors <- numeric(length(lambda_seq))
+    folds <- sample(rep(1:n_folds, length.out=sample_size))
+    for (j in 1:length(lambda_seq)){
+      lambda_val <- lambda_seq[j]
+      fold_errors <- numeric(n_folds)
+      for(fold in 1:n_folds){
+        train_idx <- folds != fold
+        val_idx <- folds == fold
+
+        X_cv_train <- X_train[train_idx, ,drop=FALSE]
+        y_cv_train <- Y_train[train_idx]
+        X_cv_val <- X_train[val_idx, ,drop=FALSE]
+        y_cv_val <- Y_train[val_idx]
+
+        ridge_cv <- ridge_fit_manual(X_cv_train, y_cv_train, lambda_val)
+        y_pred_cv <- ridge_cv$intercept + X_cv_val %*% ridge_cv$beta
+        fold_errors[fold] <- mean((y_cv_val - y_pred_cv)^2)
+      }
+      cv_errors[j] <- mean(fold_errors)
+    }
+
+    best_lambda <- lambda_seq[which.min(cv_errors)]
+    ridge_full <- ridge_fit_manual(X_train, Y_train, best_lambda)
+
+    b0_est_ridge[i, size_index] <- ridge_full$intercept
+    b1_est_ridge[i, , size_index] <- ridge_full$beta
+
+    Y_pred_ridge_test <- ridge_full$intercept + X_test %*% ridge_full$beta
+    out_sample_MSE_ridge[i, size_index] <- mean((Y_test - Y_pred_ridge_test)^2)
+  }
+}
+
+# Reporting Best OLS and Ridge
+for(size_index in 1:length(n)){
+  cat("\nSample size:", n[size_index], "\n")
+  best_sim_ols <- which.min(out_sample_MSE_ols[, size_index])
+  cat("OLS Minimum Out-of-Sample MSE:", 
+      out_sample_MSE_ols[best_sim_ols, size_index], "\n")
+
+  best_sim_ridge <- which.min(out_sample_MSE_ridge[, size_index])
+  cat("Ridge Minimum Out-of-Sample MSE:", 
+      out_sample_MSE_ridge[best_sim_ridge, size_index], "\n")
+}
+
+for (size_index in 1:length(n)) {
+  cat("\nSample size:", n[size_index], "\n")
+  cat("Mean OLS Coefficients:\n")
+  print(colMeans(b1_est_ols[, , size_index], na.rm = TRUE))
+  cat("Mean Ridge Coefficients:\n")
+  print(colMeans(b1_est_ridge[, , size_index], na.rm = TRUE))
+}
+
+# Convert data for visualization
+data <- data.frame()
+for (size_index in 1:length(n)) {
+  data <- rbind(data, data.frame(Sample_Size = n[size_index], Method = 'OLS', Out_of_Sample_MSE = out_sample_MSE_ols[, size_index]))
+  data <- rbind(data, data.frame(Sample_Size = n[size_index], Method = 'Ridge', Out_of_Sample_MSE = out_sample_MSE_ridge[, size_index]))
+}
+
+# Plot
+ggplot(data, aes(x = factor(Sample_Size), y = Out_of_Sample_MSE, fill = Method)) +
+  geom_boxplot() +
+  scale_y_log10() +  # Use log scale for better visualization
+  labs(title = 'Comparison of Out-of-Sample MSE for OLS and Ridge Regression',
+       x = 'Sample Size', y = 'Out-of-Sample MSE', fill = 'Method') +
+  theme_minimal()
+
+data_coef <- data.frame()
+for (size_index in 1:length(n)) {
+  for (j in 1:p) {
+    data_coef <- rbind(data_coef, data.frame(Sample_Size = n[size_index], Method = 'OLS', Coefficient = b1_est_ols[, j, size_index], Variable = paste0('X', j)))
+    data_coef <- rbind(data_coef, data.frame(Sample_Size = n[size_index], Method = 'Ridge', Coefficient = b1_est_ridge[, j, size_index], Variable = paste0('X', j)))
+  }
+}
+
+ggplot(data_coef, aes(x = factor(Sample_Size), y = Coefficient, fill = Method)) +
+  geom_boxplot() +
+  facet_wrap(~Variable) +
+  labs(title = 'Comparison of Coefficients for OLS and Ridge Regression',
+       x = 'Sample Size', y = 'Estimated Coefficient', fill = 'Method') +
+  theme_minimal()
+```
